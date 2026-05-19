@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buy Me a Card</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg:        #0d0d0d;
+      --bg-card:   #141414;
+      --bg-raised: #1a1a1a;
+      --gold:      #e5b840;
+      --gold-dim:  #b8921f;
+      --gold-glow: rgba(229, 184, 64, 0.18);
+      --text:      #f0f0f0;
+      --muted:     #888;
+      --border:    rgba(229, 184, 64, 0.2);
+      --radius:    14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(13, 13, 13, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: -0.3px;
+    }
+
+    .nav-logo .card-icon {
+      font-size: 1.4rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .nav-cta:hover {
+      background: #f0c84a;
+      transform: translateY(-1px);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* subtle radial glow behind hero */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 55% at 50% 40%, rgba(229,184,64,0.09) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* floating card decorations */
+    .hero-cards {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-card {
+      position: absolute;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-card);
+      opacity: 0.5;
+    }
+
+    .hero-card:nth-child(1) {
+      width: 60px; height: 84px;
+      top: 18%; left: 8%;
+      transform: rotate(-12deg);
+    }
+    .hero-card:nth-child(2) {
+      width: 48px; height: 67px;
+      top: 28%; left: 14%;
+      transform: rotate(6deg);
+      background: linear-gradient(135deg, #1a1408 0%, #1a1a1a 100%);
+      border-color: rgba(229,184,64,0.35);
+    }
+    .hero-card:nth-child(3) {
+      width: 60px; height: 84px;
+      top: 15%; right: 8%;
+      transform: rotate(14deg);
+    }
+    .hero-card:nth-child(4) {
+      width: 44px; height: 61px;
+      top: 30%; right: 13%;
+      transform: rotate(-5deg);
+      background: linear-gradient(135deg, #1a1408 0%, #1a1a1a 100%);
+      border-color: rgba(229,184,64,0.35);
+    }
+    .hero-card:nth-child(5) {
+      width: 52px; height: 72px;
+      bottom: 20%; left: 11%;
+      transform: rotate(8deg);
+    }
+    .hero-card:nth-child(6) {
+      width: 52px; height: 72px;
+      bottom: 18%; right: 10%;
+      transform: rotate(-10deg);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-glow);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 .gold { color: var(--gold); }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 44px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      padding: 16px 36px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 0 28px rgba(229, 184, 64, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #f0c84a;
+      transform: translateY(-2px);
+      box-shadow: 0 0 40px rgba(229, 184, 64, 0.45);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 16px 32px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .hero-sub {
+      margin-top: 28px;
+      font-size: 0.82rem;
+      color: #555;
+    }
+
+    /* ── Section shared ── */
+    section {
+      padding: 100px 24px;
+    }
+
+    .section-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 500px;
+      margin: 0 auto 64px;
+    }
+
+    /* ── How It Works ── */
+    .how-it-works {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      position: relative;
+    }
+
+    /* connector line between steps */
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 44px;
+      left: calc(16.66% + 24px);
+      right: calc(16.66% + 24px);
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold-dim), var(--gold), var(--gold-dim));
+      opacity: 0.35;
+    }
+
+    .step {
+      background: var(--bg-raised);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      text-align: center;
+      position: relative;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .step:hover {
+      border-color: rgba(229, 184, 64, 0.5);
+      transform: translateY(-4px);
+    }
+
+    .step-number {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--gold-glow);
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .step-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .step h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    /* ── Features strip ── */
+    .features {
+      background: var(--bg);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      transition: border-color 0.2s;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(229,184,64,0.45);
+    }
+
+    .feature-icon {
+      font-size: 1.6rem;
+      margin-bottom: 14px;
+    }
+
+    .feature-card h4 {
+      font-size: 0.97rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+    }
+
+    .cta-box {
+      text-align: center;
+      padding: 80px 32px;
+      background: linear-gradient(135deg, rgba(229,184,64,0.07) 0%, transparent 60%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      margin-bottom: 16px;
+    }
+
+    .cta-box p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 440px;
+      margin: 0 auto 40px;
+    }
+
+    .cta-form {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .cta-input {
+      flex: 1;
+      min-width: 220px;
+      background: var(--bg-raised);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text);
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .cta-input::placeholder { color: #555; }
+
+    .cta-input:focus {
+      border-color: rgba(229,184,64,0.5);
+    }
+
+    .cta-legal {
+      margin-top: 18px;
+      font-size: 0.78rem;
+      color: #484848;
+    }
+
+    /* ── Footer ── */
+    footer {
+      padding: 32px 48px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-logo {
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 0.95rem;
+    }
+
+    .footer-copy {
+      color: #444;
+      font-size: 0.8rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      color: #555;
+      text-decoration: none;
+      font-size: 0.82rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--muted); }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+
+      .steps, .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .steps::before { display: none; }
+
+      footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <span class="card-icon">🃏</span> Buy Me a Card
+    </a>
+    <ul class="nav-links">
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#signup">Sign Up</a></li>
+    </ul>
+    <a href="#signup" class="nav-cta">Get Started Free</a>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-cards">
+      <div class="hero-card"></div>
+      <div class="hero-card"></div>
+      <div class="hero-card"></div>
+      <div class="hero-card"></div>
+      <div class="hero-card"></div>
+      <div class="hero-card"></div>
+    </div>
+
+    <div class="hero-badge">✦ Built for the TCG community</div>
+
+    <h1>
+      Buy Me<br />
+      <span class="gold">a Card.</span>
+    </h1>
+
+    <p>Support your favorite players, one card at a time.</p>
+
+    <div class="hero-actions">
+      <a href="#signup" class="btn-primary">🃏 Start Your Page</a>
+      <a href="#how-it-works" class="btn-secondary">See How It Works</a>
+    </div>
+
+    <p class="hero-sub">Free to start &nbsp;·&nbsp; No monthly fees &nbsp;·&nbsp; Instant setup</p>
+  </section>
+
+  <!-- How It Works -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="section-inner">
+      <p class="section-label">Simple as drawing a card</p>
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-sub">Three steps and you're ready to start receiving support from your fans.</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-icon">🎴</div>
+          <h3>Pick the Card You Want</h3>
+          <p>Browse any TCG — MTG, Pokémon, Yu-Gi-Oh, and more. Set the card you're chasing as your current goal and share the price.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-icon">🔗</div>
+          <h3>Share Your Link</h3>
+          <p>You get a personal page at buymeacard.gg/yourname. Post it on YouTube, Twitch, TikTok, or wherever your fans hang out.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-icon">💛</div>
+          <h3>Fans Donate Toward It</h3>
+          <p>Supporters chip in any amount. Watch your card's progress bar fill up in real time. Get paid out when the goal is met.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="features">
+    <div class="section-inner">
+      <p class="section-label">Everything you need</p>
+      <h2 class="section-title">Built for Creators</h2>
+      <p class="section-sub">We handle the payments, the page, and the progress tracking so you can focus on the game.</p>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🏆</div>
+          <h4>Goal Tracking</h4>
+          <p>Live progress bar shows fans exactly how close you are to getting your card. Transparency builds trust.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💸</div>
+          <h4>Low Fees</h4>
+          <p>Keep more of your earnings. We take a small platform fee only when you withdraw — no hidden charges.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h4>Instant Page</h4>
+          <p>Sign up and have a live, shareable page in under two minutes. No setup, no code, no design skills needed.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔔</div>
+          <h4>Supporter Alerts</h4>
+          <p>Get notified the moment someone donates. See their message, give a shoutout on stream, and build community.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🃏</div>
+          <h4>Any TCG, Any Card</h4>
+          <p>MTG, Pokémon, Yu-Gi-Oh, Lorcana, One Piece — if it's a card, you can set it as your goal.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h4>Secure Payouts</h4>
+          <p>Payments processed by Stripe. Your money, your bank. Withdraw any time, no minimum balance required.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / Sign Up -->
+  <section class="cta-section" id="signup">
+    <div class="section-inner">
+      <div class="cta-box">
+        <h2>Ready to pull your next card?</h2>
+        <p>Join thousands of TCG creators already getting support from their fans.</p>
+
+        <form class="cta-form" onsubmit="handleSignup(event)">
+          <input
+            type="email"
+            class="cta-input"
+            placeholder="Enter your email"
+            required
+          />
+          <button type="submit" class="btn-primary">🃏 Sign Up Free</button>
+        </form>
+
+        <p class="cta-legal">No credit card required &nbsp;·&nbsp; Cancel anytime</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo">🃏 Buy Me a Card</div>
+    <p class="footer-copy">© 2026 Buy Me a Card. All rights reserved.</p>
+    <ul class="footer-links">
+      <li><a href="#">Privacy</a></li>
+      <li><a href="#">Terms</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </footer>
+
+  <script>
+    function handleSignup(e) {
+      e.preventDefault();
+      const input = e.target.querySelector('input[type="email"]');
+      const btn = e.target.querySelector('button');
+      btn.textContent = '✓ You\'re on the list!';
+      btn.style.background = '#3a3a3a';
+      btn.style.color = '#aaa';
+      btn.style.boxShadow = 'none';
+      btn.disabled = true;
+      input.disabled = true;
+      input.style.opacity = '0.5';
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DarkMageKira — Buy Me a Card</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0d0d0d;
+      --bg-card:   #141414;
+      --bg-raised: #1a1a1a;
+      --gold:      #e5b840;
+      --gold-dim:  #b8921f;
+      --gold-glow: rgba(229, 184, 64, 0.15);
+      --text:      #f0f0f0;
+      --muted:     #888;
+      --border:    rgba(229, 184, 64, 0.18);
+      --radius:    14px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    /* ── Top bar ── */
+    .topbar {
+      background: rgba(13,13,13,0.9);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .topbar-logo {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+    }
+
+    /* ── Page wrapper ── */
+    .page {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 48px 20px 0;
+    }
+
+    /* ── Creator header ── */
+    .creator-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2a2208, #1a1a1a);
+      border: 3px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+      box-shadow: 0 0 24px rgba(229,184,64,0.25);
+    }
+
+    .creator-name {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin-bottom: 6px;
+    }
+
+    .creator-bio {
+      color: var(--muted);
+      font-size: 0.9rem;
+      max-width: 380px;
+      line-height: 1.6;
+    }
+
+    /* ── Card Goal ── */
+    .goal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .goal-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .goal-body {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .card-img-placeholder {
+      width: 90px;
+      flex-shrink: 0;
+      aspect-ratio: 63/88;
+      border-radius: 7px;
+      background: linear-gradient(145deg, #1e1a08 0%, #0d0d0d 50%, #1a1208 100%);
+      border: 2px solid var(--gold-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+
+    .card-img-placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(229,184,64,0.08) 0%, transparent 60%);
+    }
+
+    .goal-info {
+      flex: 1;
+    }
+
+    .goal-card-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      letter-spacing: -0.3px;
+    }
+
+    .goal-game-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #000;
+      background: var(--gold);
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+
+    .goal-amounts {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .goal-amounts strong {
+      color: var(--gold);
+      font-size: 1.05rem;
+    }
+
+    /* ── Progress bar ── */
+    .progress-wrap {
+      margin-bottom: 6px;
+    }
+
+    .progress-bar-bg {
+      background: var(--bg-raised);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+      transition: width 1s ease;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* ── Donate button ── */
+    .donate-btn {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      background: var(--gold);
+      color: #000;
+      font-weight: 800;
+      font-size: 1.05rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      margin-top: 20px;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 0 28px rgba(229,184,64,0.25);
+    }
+
+    .donate-btn:hover {
+      background: #f0c84a;
+      transform: translateY(-2px);
+      box-shadow: 0 0 40px rgba(229,184,64,0.4);
+    }
+
+    /* ── Supporters ── */
+    .supporters-section {
+      margin-top: 12px;
+    }
+
+    .supporters-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .supporters-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.07);
+    }
+
+    .donor-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .donor-item {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      transition: border-color 0.2s;
+    }
+
+    .donor-item:hover {
+      border-color: var(--border);
+    }
+
+    .donor-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg-raised);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .donor-body {
+      flex: 1;
+    }
+
+    .donor-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+
+    .donor-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .donor-amount {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--gold);
+    }
+
+    .donor-message {
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .donor-time {
+      font-size: 0.72rem;
+      color: #444;
+      margin-top: 4px;
+    }
+
+    /* ── Powered by ── */
+    .powered {
+      text-align: center;
+      margin-top: 48px;
+      font-size: 0.75rem;
+      color: #3a3a3a;
+    }
+
+    .powered a { color: var(--gold-dim); text-decoration: none; }
+    .powered a:hover { color: var(--gold); }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <a href="index.html" class="topbar-logo">🃏 Buy Me a Card</a>
+  </div>
+
+  <div class="page">
+
+    <!-- Creator Header -->
+    <div class="creator-header">
+      <div class="avatar">🧙</div>
+      <div class="creator-name">DarkMageKira</div>
+      <p class="creator-bio">
+        Competitive MTG player grinding the modern format. Creator, brewer, and eternal chase-rare collector.
+        Every card brings me closer to the perfect 75.
+      </p>
+    </div>
+
+    <!-- Card Goal -->
+    <div class="goal-card">
+      <div class="goal-label">🎴 Current Goal</div>
+
+      <div class="goal-body">
+        <div class="card-img-placeholder">🐉</div>
+
+        <div class="goal-info">
+          <div class="goal-card-name">Tarmogoyf</div>
+          <span class="goal-game-tag">Magic: The Gathering</span>
+
+          <div class="goal-amounts">
+            <strong>$34</strong> of $50 raised
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width: 68%"></div>
+            </div>
+            <div class="progress-meta">
+              <span>68% funded</span>
+              <span>$16 to go</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="donate.html" class="donate-btn">🃏 Buy Kira a Card</a>
+    </div>
+
+    <!-- Donor Feed -->
+    <div class="supporters-section">
+      <div class="supporters-title">Recent supporters</div>
+
+      <div class="donor-feed">
+
+        <div class="donor-item">
+          <div class="donor-avatar">🦊</div>
+          <div class="donor-body">
+            <div class="donor-top">
+              <span class="donor-name">VixenDraw</span>
+              <span class="donor-amount">$10</span>
+            </div>
+            <p class="donor-message">You deserve that Goyf! Love the content 🔥</p>
+            <div class="donor-time">2 hours ago</div>
+          </div>
+        </div>
+
+        <div class="donor-item">
+          <div class="donor-avatar">⚡</div>
+          <div class="donor-body">
+            <div class="donor-top">
+              <span class="donor-name">StormCaller99</span>
+              <span class="donor-amount">$5</span>
+            </div>
+            <p class="donor-message">Keep grinding the modern meta!</p>
+            <div class="donor-time">5 hours ago</div>
+          </div>
+        </div>
+
+        <div class="donor-item">
+          <div class="donor-avatar">🌙</div>
+          <div class="donor-body">
+            <div class="donor-top">
+              <span class="donor-name">MidnightCaster</span>
+              <span class="donor-amount">$10</span>
+            </div>
+            <p class="donor-message">Classic card, classic creator. Let's gooo!</p>
+            <div class="donor-time">Yesterday</div>
+          </div>
+        </div>
+
+        <div class="donor-item">
+          <div class="donor-avatar">🎩</div>
+          <div class="donor-body">
+            <div class="donor-top">
+              <span class="donor-name">AnonDuelist</span>
+              <span class="donor-amount">$9</span>
+            </div>
+            <p class="donor-message">Anonymous tip — keep up the great videos.</p>
+            <div class="donor-time">2 days ago</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="powered">
+      Powered by <a href="index.html">Buy Me a Card</a>
+    </div>
+
+  </div>
+
+</body>
+</html>

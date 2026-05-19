@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support DarkMageKira — Buy Me a Card</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0d0d0d;
+      --bg-card:   #141414;
+      --bg-raised: #1a1a1a;
+      --gold:      #e5b840;
+      --gold-dim:  #b8921f;
+      --gold-glow: rgba(229, 184, 64, 0.15);
+      --text:      #f0f0f0;
+      --muted:     #888;
+      --border:    rgba(229, 184, 64, 0.18);
+      --border-dim: rgba(255,255,255,0.08);
+      --radius:    14px;
+      --red:       #e05555;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    /* ── Top bar ── */
+    .topbar {
+      background: rgba(13,13,13,0.9);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topbar-logo {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+    }
+
+    .topbar-back {
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.2s;
+    }
+
+    .topbar-back:hover { color: var(--text); }
+
+    /* ── Page ── */
+    .page {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 44px 20px 0;
+    }
+
+    /* ── Creator reminder ── */
+    .creator-reminder {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .reminder-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2a2208, #1a1a1a);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .reminder-text {
+      flex: 1;
+    }
+
+    .reminder-name {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .reminder-card {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .reminder-card span {
+      color: var(--gold);
+    }
+
+    /* ── Section headers ── */
+    .form-section {
+      margin-bottom: 28px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    /* ── Preset amounts ── */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .preset-btn {
+      padding: 14px 8px;
+      background: var(--bg-raised);
+      border: 1px solid var(--border-dim);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+
+    .preset-btn:hover {
+      border-color: rgba(229,184,64,0.4);
+    }
+
+    .preset-btn.active {
+      background: var(--gold-glow);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* ── Custom amount ── */
+    .custom-amount-wrap {
+      position: relative;
+    }
+
+    .currency-symbol {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 1rem;
+      pointer-events: none;
+    }
+
+    .form-input {
+      width: 100%;
+      background: var(--bg-raised);
+      border: 1px solid var(--border-dim);
+      color: var(--text);
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+
+    .form-input::placeholder { color: #444; }
+
+    .form-input:focus {
+      border-color: rgba(229,184,64,0.45);
+    }
+
+    .form-input.has-prefix {
+      padding-left: 34px;
+    }
+
+    /* ── Message field ── */
+    .message-wrap {
+      position: relative;
+    }
+
+    .form-textarea {
+      width: 100%;
+      background: var(--bg-raised);
+      border: 1px solid var(--border-dim);
+      color: var(--text);
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+      resize: none;
+      height: 96px;
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+
+    .form-textarea::placeholder { color: #444; }
+
+    .form-textarea:focus {
+      border-color: rgba(229,184,64,0.45);
+    }
+
+    .word-counter {
+      text-align: right;
+      font-size: 0.75rem;
+      margin-top: 6px;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .word-counter.over-limit {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    /* ── Submit ── */
+    .submit-btn {
+      display: block;
+      width: 100%;
+      padding: 18px;
+      background: var(--gold);
+      color: #000;
+      font-weight: 800;
+      font-size: 1.05rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+      margin-top: 8px;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 0 28px rgba(229,184,64,0.25);
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background: #f0c84a;
+      transform: translateY(-2px);
+      box-shadow: 0 0 40px rgba(229,184,64,0.4);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .submit-note {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #444;
+      margin-top: 12px;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      height: 1px;
+      background: rgba(255,255,255,0.06);
+      margin: 28px 0;
+    }
+
+    /* ── Error hint ── */
+    .error-hint {
+      font-size: 0.75rem;
+      color: var(--red);
+      margin-top: 6px;
+      display: none;
+    }
+
+    .error-hint.visible { display: block; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <a href="index.html" class="topbar-logo">🃏 Buy Me a Card</a>
+    <a href="profile.html" class="topbar-back">← Back to profile</a>
+  </div>
+
+  <div class="page">
+
+    <!-- Creator reminder -->
+    <div class="creator-reminder">
+      <div class="reminder-avatar">🧙</div>
+      <div class="reminder-text">
+        <div class="reminder-name">Supporting</div>
+        <div class="reminder-card">DarkMageKira's goal — <span>Tarmogoyf</span></div>
+      </div>
+    </div>
+
+    <form id="donateForm" onsubmit="handleSubmit(event)">
+
+      <!-- Preset amounts -->
+      <div class="form-section">
+        <label class="form-label">Choose an amount</label>
+        <div class="preset-grid">
+          <button type="button" class="preset-btn" data-amount="1" onclick="selectPreset(this)">$1</button>
+          <button type="button" class="preset-btn active" data-amount="5" onclick="selectPreset(this)">$5</button>
+          <button type="button" class="preset-btn" data-amount="10" onclick="selectPreset(this)">$10</button>
+          <button type="button" class="preset-btn" data-amount="25" onclick="selectPreset(this)">$25</button>
+        </div>
+
+        <!-- Custom amount -->
+        <div class="custom-amount-wrap">
+          <span class="currency-symbol">$</span>
+          <input
+            type="number"
+            id="customAmount"
+            class="form-input has-prefix"
+            placeholder="Custom amount"
+            min="1"
+            step="0.01"
+            oninput="onCustomAmount()"
+          />
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Message -->
+      <div class="form-section">
+        <label class="form-label" for="msgField">Leave a message <span style="color:#555;font-weight:400;text-transform:none;letter-spacing:0">(10 words max)</span></label>
+        <div class="message-wrap">
+          <textarea
+            id="msgField"
+            class="form-textarea"
+            placeholder="Say something encouraging… (optional)"
+            oninput="updateWordCount()"
+          ></textarea>
+        </div>
+        <div class="word-counter" id="wordCounter">0 / 10 words</div>
+        <div class="error-hint" id="wordError">Please keep your message to 10 words or fewer.</div>
+      </div>
+
+      <!-- Donor name -->
+      <div class="form-section">
+        <label class="form-label" for="donorName">Your name</label>
+        <input
+          type="text"
+          id="donorName"
+          class="form-input"
+          placeholder="How should we credit you? (e.g. Anonymous)"
+        />
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="submit-btn" id="submitBtn">🃏 Send Support</button>
+      <p class="submit-note">You'll be taken to a secure checkout powered by Stripe.</p>
+
+    </form>
+
+  </div>
+
+  <script>
+    const MAX_WORDS = 10;
+    let selectedAmount = 5;
+
+    function selectPreset(btn) {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedAmount = parseInt(btn.dataset.amount);
+      document.getElementById('customAmount').value = '';
+      validateForm();
+    }
+
+    function onCustomAmount() {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      const val = parseFloat(document.getElementById('customAmount').value);
+      selectedAmount = isNaN(val) ? 0 : val;
+      validateForm();
+    }
+
+    function countWords(text) {
+      return text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+    }
+
+    function updateWordCount() {
+      const text = document.getElementById('msgField').value;
+      const count = countWords(text);
+      const counter = document.getElementById('wordCounter');
+      const error   = document.getElementById('wordError');
+      const over    = count > MAX_WORDS;
+
+      counter.textContent = `${count} / ${MAX_WORDS} words`;
+      counter.classList.toggle('over-limit', over);
+      error.classList.toggle('visible', over);
+      validateForm();
+    }
+
+    function validateForm() {
+      const msgOk = countWords(document.getElementById('msgField').value) <= MAX_WORDS;
+      const amtOk = selectedAmount > 0;
+      document.getElementById('submitBtn').disabled = !(msgOk && amtOk);
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      window.location.href = 'thankyou.html';
+    }
+
+    // initialise
+    validateForm();
+  </script>
+
+</body>
+</html>
